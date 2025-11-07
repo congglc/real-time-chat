@@ -1,0 +1,639 @@
+.friends-page {
+  min-height: calc(100vh - 60px);
+  background: #f5f5f5;
+  display: flex;
+  flex-direction: column;
+
+  .friends-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background: #fff;
+    border-bottom: 1px solid #e0e0e0;
+
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      color: #000;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      &::before {
+        content: '✓';
+        width: 32px;
+        height: 32px;
+        background: #4B6BA1;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 18px;
+      }
+    }
+
+    .header-left h1 {
+      display: flex;
+      align-items: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1f3b6d;
+      margin: 0;
+    }
+
+    .header-center {
+      display: flex;
+      gap: 2rem;
+      /* khoảng cách giữa các tab */
+    }
+
+    .tab {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      color: #999;
+      padding: 0 4px;
+      position: relative;
+      transition: all 0.2s;
+
+      .count {
+        font-size: 12px;
+        color: #999;
+        margin-left: 4px;
+        font-weight: 400;
+      }
+
+      &.active {
+        color: #4B6BA1;
+
+        &::after {
+          content: '';
+          position: absolute;
+          bottom: -18px;
+          left: 0;
+          right: 0;
+          height: 2px;
+          background: #4B6BA1;
+        }
+      }
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+
+      .icon-btn {
+        width: 36px;
+        height: 36px;
+        border: 1px solid #e0e0e0;
+        background: #f5f5f5;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s;
+
+        &:hover {
+          background: #e8e8e8;
+        }
+      }
+
+      .avatar-badge {
+        position: relative;
+
+        span {
+          width: 36px;
+          height: 36px;
+          background: #4B6BA1;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #fff;
+          font-weight: 600;
+          font-size: 14px;
+          cursor: pointer;
+        }
+
+        .badge {
+          position: absolute;
+          top: -4px;
+          right: -4px;
+          width: 20px;
+          height: 20px;
+          background: #F44336;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #fff;
+          font-size: 12px;
+          font-weight: 600;
+          border: 2px solid #fff;
+        }
+      }
+    }
+  }
+
+  .friends-search {
+    padding: 16px 40px;
+    background: #fff;
+    border-bottom: 1px solid #e0e0e0;
+
+    input {
+      width: 100%;
+      max-width: 400px;
+      padding: 10px 16px;
+      border: 1px solid #e0e0e0;
+      border-radius: 20px;
+      background: #f5f5f5;
+      font-size: 14px;
+      outline: none;
+
+      &:focus {
+        border-color: #4B6BA1;
+        background: #fff;
+      }
+    }
+  }
+
+  .friends-section {
+    flex: 1;
+    display: flex;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    gap: 24px;
+    padding: 24px 40px;
+
+    .user-profile {
+      width: 280px;
+      background: #fff;
+      border-radius: 8px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+      .profile-avatar {
+        position: relative;
+        margin-bottom: 8px;
+
+        span {
+          width: 64px;
+          height: 64px;
+          background: #4B6BA1;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #fff;
+          font-weight: 600;
+          font-size: 20px;
+        }
+
+        .status-indicator {
+          position: absolute;
+          bottom: 0;
+          right: 0;
+          width: 16px;
+          height: 16px;
+          background: #ccc;
+          border-radius: 50%;
+          border: 3px solid #fff;
+
+          &.active {
+            background: #4CAF50;
+          }
+        }
+      }
+
+      p {
+        margin: 0;
+        font-size: 14px;
+        color: #000;
+
+        &.status-text {
+          color: #999;
+          font-size: 12px;
+        }
+      }
+
+      .btn {
+        width: 100%;
+        padding: 10px 16px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 600;
+        transition: all 0.2s;
+        text-decoration: none;
+        text-align: center;
+
+        &.btn-primary {
+          background: #4B6BA1;
+          color: #fff;
+
+          &:hover {
+            background: #3d5682;
+          }
+        }
+
+        &.btn-secondary {
+          background: #f5f5f5;
+          color: #000;
+          border: 1px solid #e0e0e0;
+
+          &:hover {
+            background: #e8e8e8;
+          }
+        }
+      }
+    }
+
+    .friends-content {
+      flex: 1;
+      background: #fff;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+      .content-tabs {
+        .tabs-row {
+          display: flex;
+          gap: 24px;
+          padding-bottom: 16px;
+          border-bottom: 2px solid #e0e0e0;
+          margin-bottom: 20px;
+
+          .tab {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            color: #999;
+            padding: 0 4px;
+            position: relative;
+            transition: all 0.2s;
+
+            .count {
+              font-size: 12px;
+              color: #999;
+              margin-left: 4px;
+              font-weight: 400;
+            }
+
+            &.active {
+              color: #4B6BA1;
+
+              &::after {
+                content: '';
+                position: absolute;
+                bottom: -18px;
+                left: 0;
+                right: 0;
+                height: 2px;
+                background: #4B6BA1;
+              }
+            }
+          }
+        }
+
+        .friends-list,
+        .groups-list {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+          gap: 16px;
+        }
+
+        .add-friends-section {
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+
+          .search-input {
+            width: 100%;
+            max-width: 400px;
+            padding: 10px 16px;
+            border: 1px solid #e0e0e0;
+            border-radius: 20px;
+            background: #f5f5f5;
+            font-size: 14px;
+            outline: none;
+
+            &:focus {
+              border-color: #4B6BA1;
+              background: #fff;
+            }
+          }
+
+          .suggested-friends {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 16px;
+          }
+
+          .suggested-card {
+            display: flex;
+            align-items: center;
+            background: #f9f9f9;
+            border-radius: 8px;
+            padding: 12px 16px;
+            transition: all 0.2s;
+            justify-content: space-between;
+
+            &:hover {
+              background: #f0f0f0;
+            }
+
+            .avatar {
+              width: 48px;
+              height: 48px;
+              border-radius: 50%;
+              color: #fff;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-weight: 600;
+              font-size: 16px;
+            }
+
+            .info {
+              flex: 1;
+              margin-left: 12px;
+
+              h3 {
+                margin: 0;
+                font-size: 14px;
+                font-weight: 600;
+                color: #000;
+              }
+            }
+
+            .btn-add {
+              background: #4B6BA1;
+              color: #fff;
+              border: none;
+              border-radius: 6px;
+              padding: 6px 12px;
+              cursor: pointer;
+              font-size: 13px;
+              font-weight: 600;
+              transition: 0.2s;
+
+              &:hover {
+                background: #3d5682;
+              }
+            }
+          }
+        }
+
+        .friend-requests-list {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+
+          .friend-request-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f9f9f9;
+            padding: 12px 16px;
+            border-radius: 8px;
+            transition: all 0.2s;
+
+            &:hover {
+              background: #f0f0f0;
+            }
+
+            .friend-avatar {
+              span {
+                width: 48px;
+                height: 48px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #fff;
+                font-weight: 600;
+                font-size: 16px;
+              }
+            }
+
+            .friend-info {
+              flex: 1;
+              margin-left: 12px;
+
+              h3 {
+                margin: 0;
+                font-size: 14px;
+                font-weight: 600;
+                color: #000;
+              }
+            }
+
+            .friend-actions {
+              display: flex;
+              gap: 8px;
+
+              .btn {
+                padding: 6px 12px;
+                border-radius: 6px;
+                font-size: 13px;
+                font-weight: 600;
+                cursor: pointer;
+                border: none;
+                transition: all 0.2s;
+
+                &.btn-accept {
+                  background: #4B6BA1;
+                  color: #fff;
+
+                  &:hover {
+                    background: #4d89f1;
+                  }
+                }
+
+                &.btn-cancel {
+                  background: #f44336;
+                  color: #fff;
+
+                  &:hover {
+                    background: #e53935;
+                  }
+                }
+              }
+            }
+          }
+        }
+
+
+        .sent-requests-list {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+
+          .sent-request-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f9f9f9;
+            padding: 12px 16px;
+            border-radius: 8px;
+            transition: all 0.2s;
+
+            &:hover {
+              background: #f0f0f0;
+            }
+
+            .friend-avatar {
+              span {
+                width: 48px;
+                height: 48px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #fff;
+                font-weight: 600;
+                font-size: 16px;
+              }
+            }
+
+            .friend-info {
+              flex: 1;
+              margin-left: 12px;
+
+              h3 {
+                margin: 0;
+                font-size: 14px;
+                font-weight: 600;
+                color: #000;
+              }
+            }
+
+            .friend-actions {
+              .btn {
+                padding: 6px 12px;
+                border-radius: 6px;
+                font-size: 13px;
+                font-weight: 600;
+                cursor: pointer;
+                border: none;
+                transition: all 0.2s;
+
+                &.btn-cancel {
+                  background: #f44336;
+                  color: #fff;
+
+                  &:hover {
+                    background: #e53935;
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        .friend-card,
+        .group-card {
+          padding: 16px;
+          background: #f9f9f9;
+          border-radius: 8px;
+          cursor: pointer;
+          transition: all 0.2s;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+
+          &:hover {
+            background: #f0f0f0;
+            transform: translateY(-2px);
+          }
+
+          .friend-avatar,
+          .group-avatar {
+            margin-bottom: 12px;
+            position: relative;
+
+            span {
+              width: 56px;
+              height: 56px;
+              border-radius: 50%;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              color: #fff;
+              font-weight: 600;
+              font-size: 18px;
+            }
+
+            .status-indicator {
+              position: absolute;
+              bottom: 0;
+              right: 0;
+              width: 14px;
+              height: 14px;
+              background: #ccc;
+              border-radius: 50%;
+              border: 2px solid #fff;
+
+              &.active {
+                background: #4CAF50;
+              }
+            }
+          }
+
+          h3 {
+            margin: 0 0 4px 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: #000;
+          }
+
+          .status,
+          .members {
+            margin: 0;
+            font-size: 12px;
+            color: #999;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 1024px) {
+  .friends-page {
+    .friends-section {
+      flex-direction: column;
+
+      .user-profile {
+        width: 100%;
+      }
+
+      .friends-content {
+        .content-tabs {
+
+          .friends-list,
+          .groups-list {
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+          }
+        }
+      }
+    }
+  }
+}

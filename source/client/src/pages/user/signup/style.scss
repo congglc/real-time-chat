@@ -1,0 +1,197 @@
+.signup-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #eef2f3 0%, #8e9eab 100%);
+  font-family: "Poppins", sans-serif;
+
+  .signup-wrapper {
+    background: #fff;
+    border-radius: 1.25rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    width: 420px;
+    padding: 2.5rem;
+    text-align: center;
+    position: relative;
+
+    .logo-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 1.5rem;
+
+      .logo-container {
+        background: #4f46e5;
+        color: #fff;
+        border-radius: 50%;
+        width: 64px;
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 0.75rem;
+
+        svg {
+          width: 32px;
+          height: 32px;
+        }
+      }
+
+      h1 {
+        font-size: 1.75rem;
+        font-weight: 600;
+        color: #333;
+      }
+    }
+
+    .signup-card {
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+
+        .form-group {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+
+          .form-field {
+            width: 100%;
+            text-align: left;
+
+            label {
+              font-size: 0.9rem;
+              color: #555;
+              margin-bottom: 0.5rem;
+              display: block;
+            }
+
+            .input-container {
+              position: relative;
+              display: flex;
+              align-items: center;
+
+              .input-icon {
+                position: absolute;
+                left: 12px;
+                color: #888;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                svg {
+                  width: 18px;
+                  height: 18px;
+                }
+              }
+
+              input {
+                width: 100%;
+                padding: 0.75rem 0.75rem 0.75rem 2.5rem;
+                border: 1px solid #ccc;
+                border-radius: 8px;
+                outline: none;
+                font-size: 0.95rem;
+                transition: all 0.2s ease;
+
+                &:focus {
+                  border-color: #4f46e5;
+                  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+                }
+
+                &.error {
+                  border-color: #e63946;
+                  box-shadow: 0 0 0 2px rgba(230, 57, 70, 0.1);
+                }
+              }
+
+              .password-toggle {
+                position: absolute;
+                right: 10px;
+                background: none;
+                border: none;
+                cursor: pointer;
+                padding: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #888;
+                transition: color 0.2s ease;
+
+                &:hover {
+                  color: #4f46e5;
+                }
+
+                svg {
+                  width: 20px;
+                  height: 20px;
+                }
+              }
+            }
+
+            .error-message {
+              font-size: 0.8rem;
+              color: #e63946;
+              margin-top: 0.35rem;
+            }
+          }
+        }
+
+        .btn-signup {
+          width: 100%;
+          padding: 0.9rem;
+          border: none;
+          border-radius: 8px;
+          background: #4f46e5;
+          color: #fff;
+          font-size: 1rem;
+          font-weight: 500;
+          cursor: pointer;
+          transition: background 0.2s ease;
+
+          &:hover {
+            background: #4338ca;
+          }
+
+          &:disabled {
+            background: #a5b4fc;
+            cursor: not-allowed;
+          }
+        }
+
+        .login-link {
+          margin-top: 0.5rem;
+          font-size: 0.9rem;
+          color: #555;
+          text-align: center;
+
+          a {
+            color: #4f46e5;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s ease;
+
+            &:hover {
+              color: #3730a3;
+              text-decoration: underline;
+            }
+          }
+        }
+      }
+    }
+
+    .footer {
+      margin-top: 1.25rem;
+      font-size: 0.8rem;
+      color: #777;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .signup-wrapper {
+      width: 90%;
+      padding: 2rem 1.5rem;
+    }
+  }
+}
