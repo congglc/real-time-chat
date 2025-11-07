@@ -2,18 +2,7 @@
 
 ## Ứng dụng Web Chat Realtime sử dụng Socket.IO
 
----
-
-## 🧑‍💻 THÔNG TIN NHÓM
-
-| STT | Họ và Tên | MSSV | Email | Đóng góp |
-|-----|-----------|------|-------|----------|
-| 1 | Lý Chí Công | B22DCCN088 | lychiconga6k12@gmail.com | kết nối client với server|
-| 2 | Phạm Văn Đức | B22DCCN244 | pduc9440@gmail.com | server |
-| 3 | Đỗ Tuấn Nghĩa | B22DCCN604 | dtn752k4@gmail.com | client |
-
-**Tên nhóm:** Nhóm 01  – Lập trình mạng  
-**Chủ đề đã đăng ký:** (…)
+**Chủ đề đã đăng ký:** Major Assignment in Network Programming
 
 ---
 
