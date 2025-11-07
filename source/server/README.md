@@ -32,12 +32,12 @@ npm install
 ```bash
 PORT=8080
 
-MONGO_URI=mongodb+srv://pduc96421:Ducno96421@cluster0.fhph4.mongodb.net/ltm
-JWT_SECRET=Ducno96421
+MONGO_URI=""
+JWT_SECRET=conglcasdkjasdhsad
 
-CLOUDINARY_CLOUD_NAME = dzshfubel
-CLOUDINARY_API_KEY= 756695726913226
-CLOUDINARY_API_SECRET= ROJ9deD5nuhvdu1GHG7VtnE28fY
+CLOUDINARY_CLOUD_NAME = dd
+CLOUDINARY_API_KEY= 7dđ
+CLOUDINARY_API_SECRET= Rddđ
 
 CORS_ORIGIN=http://localhost:3000
 ```
